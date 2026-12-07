@@ -10,7 +10,7 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 
 MODELS = [
     "nvidia/nemotron-3.5-lightning:free",
-    "google/gemma-4-31b-it:free",
+    "mistralai/mistral-nemo",
 ]
 
 PROMPT = "What is the capital of France? Answer in one short sentence."
