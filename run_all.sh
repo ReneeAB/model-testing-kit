@@ -9,7 +9,7 @@ REPORT="report_$(date +%d-%m-%Y_%H-%M).txt"
   echo "Date: $(date)"
   echo
 
-  for script in launch_check json_check tool_check error_check; do
+  for script in models_check json_check tool_check error_check; do
     echo "=============================="
     echo "CHECK: $script"
     echo "=============================="

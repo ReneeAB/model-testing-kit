@@ -3,6 +3,7 @@ import os
 import requests
 from dotenv import load_dotenv
 
+# We check whether the `content` returns a correct JSON format. 
 load_dotenv()
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -31,6 +32,7 @@ def check_json(model):
     if response.status_code != 200:
         return {"model": model, "status_ok": False, "error": response.text[:200]}
 
+    #In case the content is None we want an empty string to be returned as content. 
     content = response.json()["choices"][0]["message"].get("content") or ""
     try:
         parsed = json.loads(content)

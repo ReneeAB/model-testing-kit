@@ -1,0 +1,27 @@
+description: Model launch kit - train journey prompt
+
+prompts:
+  - "A train leaves Manchester Piccadilly at 09:40 and arrives at Oxenholme Lake District at 10:58. How long is the journey in minutes? Answer in one short sentence."
+
+providers:
+  - id: openrouter:nvidia/nemotron-3.5-lightning:free
+    config:
+      max_tokens: 3000
+  - id: openrouter:mistralai/mistral-nemo
+    config:
+      max_tokens: 3000
+  - id: openrouter:anthropic/claude-haiku-5.5
+    config:
+      max_tokens: 3000
+  - id: openrouter:openai/gpt-4o
+    config:
+      max_tokens: 3000
+
+tests:
+  - assert:
+      - type: python
+        value: "'78' in output.strip().split('\\n')[-1]"
+      - type: latency
+        threshold: 10000
+      - type: cost
+        threshold: 0.001

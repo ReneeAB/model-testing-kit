@@ -37,6 +37,7 @@ def check_model(model):
     response, latency = call_model(model)
     results = {"model": model, "latency_s": round(latency, 2)}
 
+    #When the response status code is 200, save the boolean value `true` in results["status_ok"]
     results["status_ok"] = response.status_code == 200
     if not results["status_ok"]:
         results["error"] = response.text[:200]

@@ -3,6 +3,7 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
+#Get the OPENROUTER_API_KEY from the .env. 
 api_key = os.getenv("OPENROUTER_API_KEY")
 
 response = requests.post(
@@ -20,6 +21,7 @@ response = requests.post(
 print("Status code:", response.status_code)
 data = response.json()
 
+#Check the status code, and if it's different from 200, prints the error. 
 if response.status_code != 200:
     print("Error:", data)
 else:
